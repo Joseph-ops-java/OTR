@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTR links</title>
+<meta name="claude:search" content="Link-in-bio page for OTR (Off The Record), a Cork collective. A dense bento grid of frosted-glass and photo tiles over a looping club video, in the style of Apple's product pages: next night, the list, the website, each night's real flier, the camera roll, interviews and bookings. Like a Linktree.">
+<link rel="icon" href="img/badge.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Space+Mono:wght@700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: the page people land on from OTR's Instagram bio
+   IDEA an Apple-style bento grid floating over the night itself; every tile full, no dead glass
+   PICTURE the club video behind everything; real fliers and photos inside the tiles
+   COLOUR frosted glass over video, white, OTR red for the list
+   TYPE the system font (SF Pro on Apple), Inter elsewhere
+   LAYOUT 2-column grid, 480px max; compact header row */
+:root{color-scheme:dark;--red:#e0262b}
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:blur(2px) saturate(1.25) brightness(1.15)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.35) 45%,rgba(0,0,0,.6))}
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:20px 12px 28px}
+.d{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;font-weight:700;letter-spacing:-.02em}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.an{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.tape{display:inline-block;font:400 13px/1 "Permanent Marker",cursive;color:#111;background:#9a9a9a;padding:5px 10px 4px;transform:rotate(-2deg);box-shadow:0 2px 0 rgba(0,0,0,.35);margin-top:6px}
+.t>.stamp,.stamp{position:absolute!important;z-index:2;font:700 11px/1 "Space Mono",monospace;color:#ff8a1e;text-shadow:0 0 6px rgba(255,120,20,.7);top:14px;left:14px}
+.glass{background:rgba(30,30,34,.42);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border:1px solid rgba(255,255,255,.13)}
+header{display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;margin-bottom:10px}
+header img{width:58px;height:58px;border-radius:50%;flex:none;transform:rotate(-8deg);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+header h1{font-size:22px;line-height:1.1;margin:0}
+header p{margin:2px 0 0;font-size:14px;color:rgba(255,255,255,.75)}
+header a{margin-left:auto;flex:none;background:#fff;color:#000;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
+.tick{overflow:hidden;border-radius:16px;background:rgba(224,38,43,.9);padding:10px 0;margin-bottom:10px}
+.tk{display:flex;width:max-content;animation:slide 26s linear infinite}
+.tk span{font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;padding:0 12px;display:flex;align-items:center;gap:24px}
+.tk span::after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tk{animation:none}}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.t{position:relative;display:flex;flex-direction:column;padding:14px;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.t:hover{transform:scale(1.012)}
+.t:active{transform:scale(.985)}
+.t:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.t.ph{justify-content:flex-end;min-height:170px;background:#111}
+.t.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.8))}
+.t>*:not(img){position:relative;z-index:1}
+.k{font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
+.n{font-size:19px;line-height:1.15;margin-top:1px}
+.m{font-size:13px;color:rgba(255,255,255,.78);margin-top:3px}
+.go{position:absolute!important;top:12px;right:12px;z-index:2!important;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:15px}
+.w2{grid-column:span 2}
+.h2{grid-row:span 2}
+.next{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.next .n{font-size:26px}
+.fl{display:flex;gap:6px}
+.fl img{width:40px;height:52px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
+.red{background:rgba(224,38,43,.88)}
+.ticks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13px}
+.ticks li::before{content:"✓  ";font-weight:700}
+.mos{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:-2px 0 10px;border-radius:12px;overflow:hidden}
+.mos img{width:100%;aspect-ratio:1.4;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 10px;font-size:13px;font-weight:500}
+.row{display:flex;align-items:center;gap:12px}
+.row img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+footer{text-align:center;margin-top:16px;color:rgba(255,255,255,.65);font-size:12px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><video id="bgv" src="vid/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+<main>
+<header class="glass">
+<img src="img/badge.jpg" alt="OTR badge: By them, for them. Est. Cork, IE 2026">
+<div><h1 class="an" style="font-size:28px;line-height:1">Off The Record</h1><span class="tape">BY THEM, FOR THEM</span></div>
+<a href="https://www.instagram.com/otr_ie_/">Follow</a>
+</header>
+<div class="tick" aria-label="Afrobeats, amapiano, R&B, hip-hop, soul, jazz, old school"><div class="tk" aria-hidden="true"><span>Afrobeats</span><span>Amapiano</span><span>R&amp;B</span><span>Hip-hop</span><span>Soul</span><span>Jazz</span><span>Old school</span><span>Live sax</span><span>Don't dull at OTR</span><span>Afrobeats</span><span>Amapiano</span><span>R&amp;B</span><span>Hip-hop</span><span>Soul</span><span>Jazz</span><span>Old school</span><span>Live sax</span><span>Don't dull at OTR</span></div></div>
+
+<div class="bento">
+<a class="t glass w2 next" href="../#next">
+<div><div class="k">Next night</div><div class="n an" style="font-size:30px;line-height:1">Dropping soon</div><div class="m">"Sooner than you think." Lineup lands here first.</div></div>
+<div class="fl" aria-hidden="true"><img src="img/f3.jpg" alt=""><img src="img/f4.jpg" alt=""><img src="img/f2.jpg" alt=""><img src="img/f1.jpg" alt=""></div>
+</a>
+
+<a class="t red" href="https://ig.me/m/otr_ie_"><span class="go">›</span><div class="k">The list</div><div class="n d">Get on the list</div><ul class="ticks"><li>Dates first</li><li>Early birds first</li><li>Guestlist drops</li></ul><div class="m" style="margin-top:auto;padding-top:10px;font-weight:600;color:#fff">DM "LIST" to @otr_ie_ ›</div></a>
+<a class="t glass" href="../"><span class="go">›</span><div class="mos" aria-hidden="true"><img src="img/m1.jpg" alt=""><img src="img/m2.jpg" alt=""><img src="img/m3.jpg" alt=""><img src="img/m4.jpg" alt=""></div><div class="n d">The website</div><div class="m">Every night, post and photo.</div></a>
+
+<a class="t ph h2" href="../#jazz"><img src="img/t-hat.jpg" alt="A guest at Jazz The OTR Way in a black hat with an OTR ribbon" style="object-position:62% 30%"><span class="stamp">23 10 '26</span><span class="go">›</span><span class="k">Fri 23 Oct · Hidden Attic</span><span class="n an" style="font-size:26px;line-height:1">Jazz The OTR Way</span><span class="m">Live sax. Early birds sold out.</span></a>
+<a class="t ph" href="../#fob"><img src="img/t-fotb.jpg" alt="FOTB flier" style="object-position:center 40%"><span class="go">›</span><span class="k">Wed 9 Sep · Le Cab</span><span class="n an" style="font-size:26px;line-height:1">FOTB</span></a>
+<a class="t ph" href="../#darkout"><img src="img/t-darkout.jpg" alt="Dark Out flier" style="object-position:center 30%"><span class="go">›</span><span class="k">Sat 16 May · Hidden Attic</span><span class="n an" style="font-size:26px;line-height:1">Dark Out</span></a>
+
+<a class="t ph w2" href="../#sports" style="min-height:190px"><img src="img/t-sports.jpg" alt="Back Before Wifi sports day flier" style="object-position:center 18%"><span class="go">›</span><span class="k">Sat 25 Jul · Fitzgerald's Park · Free</span><span class="n an" style="font-size:26px;line-height:1">Back Before Wifi</span><span class="m">Disconnect. Compete. Laugh. Reconnect.</span></a>
+<a class="t glass w2" href="https://www.eventbrite.ie/o/otr-121179532204"><span class="go">›</span><div class="row"><span style="width:44px;height:44px;border-radius:10px;background:#f05537;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none">e</span><div><div class="k">Tickets</div><div class="n d">Follow OTR on Eventbrite</div><div class="m">Get told the moment the next one goes live.</div></div></div></a>
+<a class="t ph w2" href="../#roll" style="min-height:160px"><img src="img/t-crowd.jpg" alt="The crowd at FOTB"><span class="stamp">09 09 '26</span><span class="go">›</span><span class="k">Camera roll · 25 photos</span><span class="n an" style="font-size:26px;line-height:1">Tag yourself. Tag your people.</span></a>
+
+<a class="t ph" href="https://www.instagram.com/reel/DdwzR86MKYM/"><img src="img/t-caught.jpg" alt="Sinners neon sign"><span class="go">›</span><span class="k">Reel · 3.8K plays</span><span class="n d">"Word of mouth. Things spread quick in Cork."</span></a>
+<a class="t ph" href="../#about"><img src="img/t-roll.jpg" alt="Guests at Jazz The OTR Way" style="object-position:center 30%"><span class="go">›</span><span class="k">About</span><span class="n d">What is OTR?</span></a>
+
+<a class="t glass w2" href="https://ig.me/m/otr_ie_"><span class="go">›</span><div class="row"><img src="img/badge.jpg" alt=""><div><div class="k">Bookings and collabs</div><div class="n d">Work with OTR</div></div></div><div class="chips"><span>Societies</span><span>Venues</span><span>Brands</span><span>DJs</span><span>Sports days</span></div></a>
+</div>
+
+<footer>OTR · Off The Record · Est. Cork, IE 2026 · Every night is 18+ with ID.</footer>
+</main>
+<script>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.getElementById('bgv');v.removeAttribute('autoplay');v.pause()}}</script>
+</body>
+</html>
