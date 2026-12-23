@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OTR Off The Record</title>
-<meta name="claude:search" content="Website for OTR (Off The Record), a Cork collective that throws nights and days for its own crowd, styled like an Apple product page. A looping club video, a bento grid on what OTR is, a sports day, swipeable cards for every Instagram post, each night with its real flier, lineup and spec sheet, a camera roll with a segmented control, reels that preview on hover, interview quotes and how to work with OTR. Dark, clean and photo-led.">
+<meta name="claude:search" content="Website for OTR (Off The Record), a Cork collective that throws nights and days for its own crowd, styled like an Apple product page. Five short pages with a menu, and a tab bar on phones: home with a looping club video and the next night, events shown one at a time with fliers and details, photos and reels, about, and work with us.">
 <link rel="icon" href="img/badge.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@700&family=Permanent+Marker&family=Anton&family=Bodoni+Moda:ital,wght@1,600;1,800&family=Fredoka:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,8 @@
    PICTURE the looping club video in a big rounded frame; bento tiles of real photos and fliers
    COLOUR black #000, tiles #161617, ink #f5f5f7, grey #86868b, OTR red #e0262b where Apple uses blue
    TYPE the system font (SF Pro on Apple devices), Inter as fallback; tight tracking on headlines
-   LAYOUT centred headlines over full-width media; bento grids; horizontal card galleries; stacked on phones */
+   LAYOUT centred headlines over full-width media; bento grids; horizontal card galleries; stacked on phones
+   PAGES home, events, photos, about, work: one shown at a time, so nobody has to scroll past everything */
 :root{color-scheme:dark;--bg:#000;--alt:#0b0b0c;--tile:#161617;--ink:#f5f5f7;--mute:#86868b;--red:#e0262b;--link:#ff5a5f;--line:#2a2a2c}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-padding-top:56px;background:var(--bg);scroll-behavior:smooth}
@@ -53,10 +54,25 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .prog i{display:block;height:100%;width:20%;background:var(--red);border-radius:3px;transition:width .2s}
 .btt{position:fixed;right:18px;bottom:22px;z-index:25;width:44px;height:44px;border-radius:50%;border:0;background:rgba(40,40,42,.85);backdrop-filter:blur(12px);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
 .btt.on{opacity:1;pointer-events:auto}
-@media(max-width:700px){.btt{bottom:96px}}
+@media(max-width:860px){.btt{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 @supports (animation-timeline:view()){.head,.tile,.card,.q,.media,.specs,.ev,.list{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}@keyframes rise{from{opacity:0;transform:translateY(48px)}}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* PAGES: one file, five pages. Each .pg is a page, the menu shows one at a time (see PAGE_OF in the script) */
+.js .pg:not(.on),.js .night:not(.on){display:none}
+/* keeps the browser from jumping past the page heading when a link opens straight on an event */
+.night,#roll,#reels{scroll-margin-top:100vh}
+.pg.on{animation:pgin .35s ease both}
+@keyframes pgin{from{opacity:0}to{opacity:1}}
+.pg>.sec:first-of-type{padding-top:clamp(32px,4vw,60px)}
+@media(max-width:860px){
+.sec{padding-top:40px;padding-bottom:40px}
+.head{margin-bottom:24px}.head p{font-size:18px;margin-top:10px}
+.swipe{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px);scroll-padding-left:max(5vw,16px)}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:none;width:80%;scroll-snap-align:start}
+}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -69,29 +85,17 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .gn a.l:hover,.gn a.l.on{color:#fff}
 .gn a.l.on{background:rgba(255,255,255,.08)}
 .gn .tix{background:var(--red);color:#fff;text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px;margin-left:8px;white-space:nowrap}
-.mb{display:none;width:40px;height:40px;border:0;background:none;color:#fff;cursor:pointer;margin-left:4px;position:relative}
-.mb i,.mb i::before{position:absolute;left:11px;width:18px;height:1.5px;background:#fff;transition:transform .3s}
-.mb i{top:16px}.mb i::before{content:"";left:0;top:7px}
-.mb.open i{transform:translateY(3.5px) rotate(45deg)}.mb.open i::before{transform:translateY(-7px) rotate(-90deg)}
-.mo{position:fixed;inset:52px 0 0;z-index:19;background:rgba(0,0,0,.96);backdrop-filter:blur(20px);padding:28px max(5vw,20px);display:none;flex-direction:column;gap:4px;overflow:auto}
-.mo.on{display:flex}
-.mo a{font:600 30px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;color:#f5f5f7;padding:6px 0}
-.mo a.s{font-size:17px;font-weight:500;color:var(--mute);padding:4px 0}
-.mo hr{border:0;border-top:1px solid #2c2c2e;margin:14px 0}
-@media(max-width:860px){.gn a.l{display:none}.mb{display:block}}
+@media(max-width:860px){.gn a.l{display:none}}
 </style>
 <nav class="gn"><div class="wrap">
 <a class="brand" href="#top"><img src="img/badge.jpg" alt="OTR badge">OTR</a>
-<a class="l" href="#about">About</a>
-<a class="l" href="#story">Story</a>
-<a class="l" href="#nights">Events</a>
-<a class="l" href="#roll">Camera roll</a>
-<a class="l" href="#reels">Reels</a>
-<a class="l" href="#work">Work with us</a>
+<a class="l" href="#top" data-p="home">Home</a>
+<a class="l" href="#nights" data-p="events">Events</a>
+<a class="l" href="#roll" data-p="photos">Photos</a>
+<a class="l" href="#about" data-p="about">About</a>
+<a class="l" href="#work" data-p="work">Work with us</a>
 <a class="tix" href="#list">Get on the list</a>
-<button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mo"><i></i></button>
 </div></nav>
-<div class="mo" id="mo"><a href="#next">Next night</a><a href="#about">What is OTR</a><a href="#story">The story so far</a><a href="#nights">Events</a><a href="#roll">Camera roll</a><a href="#reels">Reels</a><a href="#work">Work with us</a><hr><a class="s" href="https://www.eventbrite.ie/o/otr-121179532204">Eventbrite ›</a><a class="s" href="https://www.instagram.com/otr_ie_/">Instagram ›</a><a class="s" href="https://ig.me/m/otr_ie_">DM "LIST" ›</a></div>
 
 <style>
 .hero{text-align:center;padding:clamp(40px,5vw,72px) max(5vw,16px) clamp(32px,4vw,56px)}
@@ -117,17 +121,8 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .stats div+div{border-left:1px solid var(--line)}
 .stats b{display:block;font:700 clamp(34px,5vw,56px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em}
 .stats span{color:var(--mute);font-size:15px}
-@media(max-width:600px){.frame{aspect-ratio:4/5}.frame .over b{font-size:19px}}
+@media(max-width:600px){.hero{padding-top:26px;padding-bottom:20px}.new{margin-bottom:14px}.frame{aspect-ratio:1.1/1;margin-top:26px}.stats{margin-top:26px}.card{width:62vw}.frame .over b{font-size:19px}}
 </style>
-<header class="hero" id="top">
-<a class="new" href="#next"><span>Next night</span>Dropping soon ›</a>
-<div class="eb">Cork, est. 2026</div>
-<h1>Off The <span class="grad">Record</span></h1>
-<div style="margin-top:14px"><span class="tape">BY THEM, FOR THEM</span></div>
-<div class="cta"><a class="pill" href="#next">Next night</a><a class="lk" href="#about">What is OTR</a></div>
-<div class="frame"><img class="stk" src="img/badge.jpg" alt=""><video id="hv" src="vid/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="The queue, the Sinners neon and the dance floor at FOTB, Le Cabaret"></video><span class="stamp">09 09 '26</span><div class="over"><div><b>Doors are opened.</b><span>FOTB at Le Cab, 9 September. The queue, the neon, the floor.</span></div><button class="vpp" id="vpp" type="button" aria-label="Pause video">&#10073;&#10073;</button></div></div>
-<div class="stats"><div><b>4</b><span>events so far</span></div><div><b>38K+</b><span>reel plays</span></div><div><b>2</b><span>society partners</span></div></div>
-</header>
 
 <style>
 .tick{overflow:hidden;background:var(--red);padding:16px 0;transform:rotate(-1.5deg);margin:8px -10px 0;position:relative;z-index:2}
@@ -136,7 +131,6 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .tk span::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
 @keyframes slide{to{transform:translateX(-50%)}}
 </style>
-<div style="overflow:hidden;padding:14px 0"><div class="tick" aria-label="Afrobeats, amapiano, R&B, hip-hop, soul, jazz, old school"><div class="tk" aria-hidden="true" id="tk"></div></div></div>
 
 <style>
 .next .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
@@ -162,27 +156,8 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .perks li::before{content:"✓";color:var(--red);font-weight:700}
 .list .cta{margin-top:auto;justify-content:flex-start;flex-direction:column;align-items:stretch;gap:12px}
 .list small{color:var(--mute);font-size:13px;margin-top:12px}
-@media(max-width:860px){.next .wrap{grid-template-columns:1fr}.ev{min-height:380px;border-radius:22px}.list{border-radius:22px}}
+@media(max-width:860px){.next .wrap{grid-template-columns:1fr}.ev{min-height:320px;border-radius:22px}.list{border-radius:22px}}
 </style>
-<section class="sec alt next" id="next"><div class="wrap">
-<div class="ev">
-<img src="img/ig/jazz-07.jpg" alt="">
-<span class="k" id="evk">Next night</span>
-<h2 id="evn">Dropping soon.</h2>
-<div class="meta" id="evm">"Next one coming sooner than you think." Date, venue and lineup land on @otr_ie_ first.</div>
-<div class="lu" id="evl"></div>
-<div class="cd hide" id="cd" aria-label="Time until doors"><div><b id="cdd">0</b><span>days</span></div><div><b id="cdh">0</b><span>hours</span></div><div><b id="cdm">0</b><span>mins</span></div></div>
-<div class="cta"><a class="pill" id="evt" href="https://www.eventbrite.ie/o/otr-121179532204">Follow OTR on Eventbrite</a><a class="lk" href="https://www.instagram.com/otr_ie_/">Turn on post notifications</a></div>
-</div>
-<div class="list" id="list">
-<span class="k">The list</span>
-<h3>Hear it first.</h3>
-<p>Jazz early birds sold out before the lineup dropped. The list gets there before that.</p>
-<ul class="perks"><li>The date and venue before anyone else</li><li>A heads up before early birds open</li><li>Guestlist and free-shot drops</li></ul>
-<div class="cta"><a class="pill" id="lform" href="https://ig.me/m/otr_ie_">DM "LIST" to @otr_ie_</a><a class="pill ghost hide" id="lwa" href="#">Join the WhatsApp</a></div>
-<small>Opens Instagram. 18+ only.</small>
-</div>
-</div></section>
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
@@ -218,20 +193,6 @@ a.tile:hover>img{transform:scale(1.03)}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.s2,.s3{grid-column:span 1}.s4,.s6{grid-column:span 2}.big{min-height:440px}.tile{min-height:260px;border-radius:22px}}
 @media(max-width:560px){.bento{grid-template-columns:1fr}.s2,.s3,.s4,.s6{grid-column:span 1}.tile{min-height:220px}.big{min-height:400px}}
 </style>
-<section class="sec" id="about"><div class="wrap">
-<div class="head"><h2>What is OTR?</h2><p>A Cork collective throwing nights and days for the crowd it comes from. <b>Every event gets its own world.</b> The crowd is the content.</p></div>
-<div class="bento">
-<a class="tile img s4 big" href="#nights"><img src="img/ig/jazz-06.jpg" alt="The floor at Jazz The OTR Way" loading="lazy"><span class="k">The events</span><h3>Three nights and a day in the park.</h3><p>Dark Out in May. Back Before Wifi in July. FOTB for freshers in September. Jazz The OTR Way on Cork Jazz Weekend.</p><span class="lk">See every event</span></a>
-<div class="tile s2 big"><span class="k">Growth</span><h3>From the Attic to Jazz Weekend.</h3><p>Seven months from the first free-shot flier to a sports day in the park and early birds selling out before the lineup dropped.</p><ol class="mini"><li><b>May</b><span>Dark Out, Hidden Attic</span></li><li><b>Jul</b><span>Back Before Wifi, Fitzgerald's Park</span></li><li><b>Sep</b><span>FOTB, Le Cab, with UCC &amp; MTU ACS</span></li><li><b>Oct</b><span>Jazz The OTR Way, early birds sold out</span></li><li><b>Next</b><span>Dropping soon</span></li></ol></div>
-<a class="tile img s2 split" href="#sports"><img src="img/ig/flier-sports.jpg" alt="Back Before Wifi sports day flier" loading="lazy" style="object-position:center 12%"><span class="k">Off the floor</span><h3>Back Before Wifi.</h3><p>A free sports day in Fitzgerald's Park. Disconnect, compete, laugh, reconnect.</p></a>
-<a class="tile img s2" href="#roll"><img src="img/otr-088.jpg" alt="" loading="lazy"><span class="k">The camera roll</span><h3>Tag yourself.</h3><p>Every night shot and posted for the people in it.</p></a>
-<a class="tile img s2" href="#work"><img src="img/ig/jazz-01.jpg" alt="" loading="lazy" style="object-position:center 30%"><span class="k">Wear it</span><h3>Hats on. Capsule next.</h3><p>Jazz hats with OTR ribbons. Capsule 01 streetwear on the way.</p></a>
-<div class="tile s3"><span class="k">Built with</span><h3>The societies.</h3><p>FOTB was made with the African Caribbean Societies of UCC and MTU, from lecture-hall skits to the night itself.</p><p style="color:var(--ink);font-weight:600;font-size:clamp(19px,2vw,24px);line-height:1.25;margin-top:18px">"MTU and UCC hosting the first and biggest event of the semester!"</p><div class="chipset" style="padding-top:18px"><a href="https://www.instagram.com/uccacsoc/">UCC ACS</a><a href="https://www.instagram.com/mtu_acs_cork/">MTU ACS</a></div></div>
-<a class="tile img s3" href="#caught"><img src="img/c/DdwzR86MKYM.jpg" alt="" loading="lazy" style="object-position:center 35%"><span class="k">The content</span><h3>Skits. Fliers. Interviews.</h3><p>Fliers under bathroom doors, a mic in the corridor and 38K+ reel plays.</p></a>
-</div>
-</div></section>
-
-
 
 <style>
 .card{width:min(340px,78vw);border-radius:28px;overflow:hidden;background:var(--tile);text-decoration:none;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -260,15 +221,10 @@ a.tile:hover>img{transform:scale(1.03)}
 .nt.lk2 em{font-style:normal;margin-top:auto;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;width:100%;font-size:14px}
 .nt.lk2 em img{width:34px;height:34px;border-radius:50%}
 </style>
-<section class="sec" id="story"><div class="wrap">
-<div class="head"><h2>The story so far.</h2><p>Every post on @otr_ie_, in order. From an incoming call in April, through a sports day in the park, to an affair with jazz in November.</p></div>
-<div class="rail" id="tl"></div>
-<div class="prog" aria-hidden="true"><i id="ptl"></i></div>
-<div class="rarrows"><button type="button" data-r="tl" data-d="-1" aria-label="Previous posts">‹</button><button type="button" data-r="tl" data-d="1" aria-label="Next posts">›</button></div>
-</div></section>
 
 <style>
-.night{padding:clamp(56px,7vw,104px) 0}
+.night{padding:clamp(30px,4vw,56px) 0 clamp(20px,3vw,48px)}
+#nights{padding-bottom:0}
 .night .head{margin-bottom:clamp(28px,4vw,48px)}
 .night .head h2{font-size:clamp(48px,8vw,96px)}
 .media{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
@@ -288,7 +244,6 @@ a.tile:hover>img{transform:scale(1.03)}
 .ls-t{font:600 clamp(72px,9vw,112px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;margin-top:2px}
 .ls-c{display:flex;align-items:center;gap:12px;margin-top:auto;background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border-radius:20px;padding:12px 16px;width:min(100%,320px)}
 .ls-c img{position:static!important;flex:none;width:44px!important;height:44px!important;border-radius:50%}
-@media(max-width:860px){.dk .media>a:nth-child(2){grid-column:span 2;aspect-ratio:auto;min-height:440px}}
 .ls-c b{display:block;font-size:17px}.ls-c span{font-size:14px;color:rgba(255,255,255,.75)}
 .ls-b{display:flex;justify-content:space-between;width:min(100%,260px);margin-top:28px}
 .ls-b span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:26px}
@@ -312,7 +267,6 @@ a.tile:hover>img{transform:scale(1.03)}
 .words{display:flex!important;flex-direction:column;justify-content:center;gap:4px;padding:clamp(24px,3vw,40px);background:linear-gradient(160deg,#ff8a1f,#e0262b)!important}
 .words span{font:700 clamp(36px,4.6vw,64px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em}
 .words small{margin-top:18px;font-size:16px;color:rgba(255,255,255,.85)}
-@media(max-width:860px){.spm .words{grid-column:span 2;aspect-ratio:auto!important;padding:28px 24px}}
 .night.dk::before{background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(224,38,43,.06) 22px 26px),radial-gradient(60% 55% at 50% 30%,rgba(224,38,43,.3),transparent 70%),#0a0304}
 .dk .head h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase;color:#e0262b;font-size:clamp(72px,13vw,160px);line-height:.92}
 .dk .specs div,.dk .specs{border-color:#3a1215}
@@ -323,17 +277,164 @@ a.tile:hover>img{transform:scale(1.03)}
 .specs dd a{color:var(--link);text-decoration:none}
 .specs dd a:hover{text-decoration:underline}
 .nlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:28px}
-.jump{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-.jump a{padding:8px 16px;border-radius:999px;background:#1d1d1f;text-decoration:none;font-size:15px}
-.jump a:hover{background:#2a2a2c}
-@media(max-width:860px){.media{grid-template-columns:1fr 1fr}.media>a:first-child{grid-column:span 2;aspect-ratio:4/5}.media .stack{grid-column:span 2;grid-template-columns:1fr 1fr;grid-template-rows:none}.media .stack>*{aspect-ratio:3/4}.specs{grid-template-columns:1fr 1fr;gap:0 20px}}
-@media(max-width:860px){.media>*:nth-child(2):not(.stack),.media>*:nth-child(3):not(.stack){aspect-ratio:3/4}}
-@media(max-width:520px){.specs{grid-template-columns:1fr 1fr;gap:0 16px}.specs div{padding:14px 0}.specs dd{font-size:15px}.specs dt{font-size:13px}}
+.jump{display:flex;justify-content:center;gap:6px;position:sticky;top:60px;z-index:10;width:max-content;max-width:100%;margin:0 auto;padding:5px;border-radius:999px;background:rgba(29,29,31,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.jump a{padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap;color:#d1d1d6}
+.jump a[aria-current]{background:#f5f5f7;color:#000}
+.dmore{display:none}
+.jump a:not([aria-current]):hover{background:#2a2a2c}
+@media(max-width:860px){
+.media,.dk .media,.spm{display:flex!important;gap:10px;height:min(100vw,440px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px);scroll-padding-left:max(5vw,16px)}
+.media::-webkit-scrollbar{display:none}
+.media>*{flex:none;scroll-snap-align:start;height:100%}
+.media>a:first-child{aspect-ratio:4/5}
+.media .stack{width:42vw;gap:10px}
+.media>.words,.media>.lockscr{width:72vw}
+.night .head{margin-bottom:22px}
+.specs{grid-template-columns:1fr 1fr;gap:0 16px;margin-top:24px}.specs div{padding:12px 0}.specs dd{font-size:15px}.specs dt{font-size:13px;margin-bottom:2px}
+.js .specs:not(.all) div:nth-child(n+5){display:none}
+.js .dmore{display:flex;justify-content:center;margin-top:18px}.dmore .pill{min-height:44px;font-size:15px}
+.nlinks{margin-top:18px}
+.jump a{padding:9px 13px;font-size:14px}
+}
 </style>
-<section class="sec alt" id="nights"><div class="wrap">
-<div class="head"><h2>The events.</h2><p>Three nights and a day in the park. Each one its own world, its own flier and its own crowd.</p><div class="jump"><a href="#jazz">Jazz The OTR Way</a><a href="#fob">FOTB</a><a href="#sports">Back Before Wifi</a><a href="#darkout">Dark Out</a></div></div>
 
-<article class="night jz" id="jazz">
+<style>
+.seg{display:inline-flex;background:#1d1d1f;border-radius:999px;padding:4px;margin:24px auto 0}
+.seg button{border:0;background:none;color:#d1d1d6;font:500 15px -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:38px}
+#reels{padding-top:0}.rlh{text-align:center;color:var(--mute);margin:0 0 20px}
+#roll:has(~ #reels:not(.hide)){padding-bottom:24px}#roll .head{margin-bottom:24px}
+.seg button[aria-selected=true]{background:#f5f5f7;color:#000}
+.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:18px}
+.photos button{display:block;width:100%;padding:8px 8px 30px;border:0;background:#f2f0ec;cursor:zoom-in;border-radius:4px;overflow:hidden;aspect-ratio:1;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.photos button:nth-child(3n+1){transform:rotate(-1.4deg)}.photos button:nth-child(3n+2){transform:rotate(1.1deg)}.photos button:nth-child(4n){transform:rotate(-.6deg)}
+.photos button:hover{transform:rotate(0) scale(1.03);z-index:2}
+.photos button::after{content:attr(data-c);position:absolute;left:12px;bottom:8px;font:400 14px/1 "Permanent Marker",cursive;color:#222}
+.photos button .stamp{position:absolute;right:16px;bottom:40px;z-index:1}
+.photos button.w{grid-column:span 2;aspect-ratio:2/1.03}
+.photos img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.photos.short button:nth-child(n+11){display:none}
+.pmore{margin-top:24px;display:flex;justify-content:center}
+@media(max-width:700px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photos button{padding:5px 5px 22px}.photos button::after{font-size:11px;bottom:6px;left:8px}.photos button .stamp{font-size:10px;bottom:28px;right:10px}.photos.short button:nth-child(n+9){display:none}}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.96);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:16px}
+#lb.on{display:flex}
+#lb img{max-height:84svh;max-width:100%;width:auto;border-radius:14px}
+#lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(60,60,62,.8);color:#fff;font-size:20px;cursor:pointer}
+#lbx{top:16px;right:16px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
+#lbc{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:14px;color:#d1d1d6}
+</style>
+
+<style>
+.rl{position:relative;width:min(280px,64vw);aspect-ratio:9/16;border-radius:24px;overflow:hidden;text-decoration:none;background:#111}
+.rl img,.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rl video{opacity:0;transition:opacity .3s}
+.rl.play video{opacity:1}
+.rl .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%,transparent 55%,rgba(0,0,0,.85));z-index:1}
+.rl .top{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.rl .tag{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);padding:4px 10px;border-radius:999px}
+.rl .cap{font-size:15px;line-height:1.35;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rl .pl2{color:#d1d1d6;font-size:13px;margin-top:6px}
+</style>
+
+<style>
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.q{background:var(--tile);border-radius:28px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;justify-content:space-between}
+.q p{margin:0;font:600 clamp(22px,2.4vw,28px)/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.015em}
+.q span{color:var(--mute);font-size:15px;margin-top:18px}
+.q.ig{background:#fff;color:#000}.q.ig p{font-weight:700}.q.ig span{color:#555}
+.qv{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/9;margin-bottom:20px;display:block}
+.qv img,.qv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qv video{opacity:0;transition:opacity .4s}.qv.play video{opacity:1}
+.qv .pl2{position:absolute;left:20px;bottom:18px;z-index:1;background:rgba(40,40,42,.7);backdrop-filter:blur(10px);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+@media(max-width:860px){.q{min-height:0}.qv{aspect-ratio:16/10}}
+</style>
+
+<style>
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.work .tile{min-height:0}
+@media(max-width:860px){.work{grid-template-columns:1fr}.work .tile{min-height:0}}
+</style>
+
+<style>
+.mbar{display:none}
+@media(max-width:860px){.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:rgba(22,22,23,.9);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(255,255,255,.08)}
+.mbar a{min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;text-decoration:none;color:#a1a1a6;border-radius:12px}
+.mbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mbar a[aria-current]{color:#fff}.mbar a[aria-current] svg{color:var(--link)}
+body.lock .mbar{display:none}
+.foot .top{flex-wrap:nowrap}.foot .top .pill{min-height:40px;font-size:15px;padding:0 18px}
+.foot{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}.cols>div:nth-child(-n+2){display:none}.cols>div{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px}.cols h4{display:none}}
+.foot{background:#161617;color:var(--mute);font-size:12px;line-height:1.5;padding:28px max(5vw,16px)}
+.foot .wrap{max-width:1180px}
+.foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid #2c2c2e}
+.foot .top b{color:#f5f5f7;font-size:17px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 0;border-bottom:1px solid #2c2c2e}
+.cols h4{color:#e8e8ed;font-size:12px;font-weight:600;margin:0 0 8px}
+.cols a{display:block;color:var(--mute);text-decoration:none;padding:3px 0}
+.cols a:hover{color:#f5f5f7;text-decoration:underline}
+.legal{padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:560px){.cols{grid-template-columns:1fr 1fr}}
+</style>
+<style>
+.state{padding:clamp(56px,8vw,120px) max(5vw,16px);text-align:center;background:#000}
+.state h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(72px,16vw,240px);line-height:.88;letter-spacing:0;background:linear-gradient(rgba(255,255,255,.42),rgba(255,140,140,.3)),url(img/otr-088.jpg) center 45%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
+.state p{color:var(--mute);font-size:clamp(19px,2vw,24px);font-weight:500;margin:18px 0 0}
+.state .cta{margin-top:24px}
+</style>
+
+<main>
+<div class="pg on" id="pg-home">
+<header class="hero" id="top">
+<a class="new" href="#next"><span>Next night</span>Dropping soon ›</a>
+<div class="eb">Cork, est. 2026</div>
+<h1>Off The <span class="grad">Record</span></h1>
+<div style="margin-top:14px"><span class="tape">BY THEM, FOR THEM</span></div>
+<div class="cta"><a class="pill" href="#next">Next night</a><a class="lk" href="#about">What is OTR</a></div>
+<div class="frame"><img class="stk" src="img/badge.jpg" alt=""><video id="hv" src="vid/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="The queue, the Sinners neon and the dance floor at FOTB, Le Cabaret"></video><span class="stamp">09 09 '26</span><div class="over"><div><b>Doors are opened.</b><span>FOTB at Le Cab, 9 September. The queue, the neon, the floor.</span></div><button class="vpp" id="vpp" type="button" aria-label="Pause video">&#10073;&#10073;</button></div></div>
+<div class="stats"><div><b>4</b><span>events so far</span></div><div><b>38K+</b><span>reel plays</span></div><div><b>2</b><span>society partners</span></div></div>
+</header>
+
+<div style="overflow:hidden;padding:14px 0"><div class="tick" aria-label="Afrobeats, amapiano, R&B, hip-hop, soul, jazz, old school"><div class="tk" aria-hidden="true" id="tk"></div></div></div>
+
+<section class="sec alt next" id="next"><div class="wrap">
+<div class="ev">
+<img src="img/ig/jazz-07.jpg" alt="">
+<span class="k" id="evk">Next night</span>
+<h2 id="evn">Dropping soon.</h2>
+<div class="meta" id="evm">"Next one coming sooner than you think." Date, venue and lineup land on @otr_ie_ first.</div>
+<div class="lu" id="evl"></div>
+<div class="cd hide" id="cd" aria-label="Time until doors"><div><b id="cdd">0</b><span>days</span></div><div><b id="cdh">0</b><span>hours</span></div><div><b id="cdm">0</b><span>mins</span></div></div>
+<div class="cta"><a class="pill" id="evt" href="https://www.eventbrite.ie/o/otr-121179532204">Follow OTR on Eventbrite</a><a class="lk" href="https://www.instagram.com/otr_ie_/">Turn on post notifications</a></div>
+</div>
+<div class="list" id="list">
+<span class="k">The list</span>
+<h3>Hear it first.</h3>
+<p>Jazz early birds sold out before the lineup dropped. The list gets there before that.</p>
+<ul class="perks"><li>The date and venue before anyone else</li><li>A heads up before early birds open</li><li>Guestlist and free-shot drops</li></ul>
+<div class="cta"><a class="pill" id="lform" href="https://ig.me/m/otr_ie_">DM "LIST" to @otr_ie_</a><a class="pill ghost hide" id="lwa" href="#">Join the WhatsApp</a></div>
+<small>Opens Instagram. 18+ only.</small>
+</div>
+</div></section>
+
+<style>
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.doors .tile{min-height:300px}
+@media(max-width:860px){.doors{grid-template-columns:1fr 1fr;gap:12px}.doors .tile{min-height:168px;padding:16px}.doors h3{font-size:24px}.doors .k{font-size:14px}}
+</style>
+<section class="sec" aria-label="Look around"><div class="wrap doors">
+<a class="tile img" href="#nights"><img src="img/ig/jazz-06.jpg" alt="" loading="lazy"><span class="k">Three nights and a day</span><h3>Events</h3></a>
+<a class="tile img" href="#roll"><img src="img/otr-088.jpg" alt="" loading="lazy"><span class="k">Tag yourself</span><h3>Photos</h3></a>
+<a class="tile img" href="#reels"><img src="img/c/DdwzR86MKYM.jpg" alt="" loading="lazy" style="object-position:center 35%"><span class="k">38K+ plays</span><h3>Reels</h3></a>
+<a class="tile img" href="#about"><img src="img/ig/jazz-01.jpg" alt="" loading="lazy" style="object-position:center 30%"><span class="k">By them, for them</span><h3>What is OTR?</h3></a>
+</div></section>
+</div>
+
+<div class="pg" id="pg-events">
+<section class="sec" id="nights"><div class="wrap">
+<div class="head"><h2>The events.</h2><p>Three nights and a day in the park. Each one its own world, its own flier and its own crowd.</p></div>
+
+<nav class="jump" aria-label="Choose an event"><a href="#jazz">Jazz</a><a href="#fob">FOTB</a><a href="#sports">Sports day</a><a href="#darkout">Dark Out</a></nav>
+
+<article class="night jz on" id="jazz">
 <div class="head"><div class="eb">Friday 23 October · Cork Jazz Weekend</div><h2>Jazz <span style="font-size:.5em;display:block">The OTR Way</span></h2><p>Afrobeats, amapiano, R&amp;B, soul and jazz, all under one roof. <b>Dress classy. Bring your people.</b></p></div>
 <div class="media">
 <a href="https://www.instagram.com/p/DeFHcSYMmAP/"><img src="img/ig/flier-jazz-post.jpg" alt="Jazz The OTR Way flier: gold record, music by Sxvage Honey, live sax by @tk_sax, Friday 23 October, The Hidden Attic, dress code classy, 18+ with ID" loading="lazy"></a>
@@ -351,6 +452,7 @@ a.tile:hover>img{transform:scale(1.03)}
 <div><dt>Tickets</dt><dd>Early birds sold out by 4 Oct, on <a href="https://www.eventbrite.ie/o/otr-121179532204">Eventbrite</a></dd></div>
 <div><dt>Merch</dt><dd>Black jazz hats, OTR ribbons</dd></div>
 </dl>
+<div class="dmore"><button class="pill ghost" type="button" aria-expanded="false">All details</button></div>
 <div class="nlinks"><a class="lk" href="https://www.instagram.com/p/DfN-GlPjFPJ/">An Affair with jazz: the photos</a><a class="lk" href="https://www.instagram.com/p/DePa9NkjEsS/">Meet the lineup</a></div>
 </article>
 
@@ -372,6 +474,7 @@ a.tile:hover>img{transform:scale(1.03)}
 <div><dt>After</dt><dd>"You guys showed up and showed outtt 🔥"</dd></div>
 <div><dt>Camera roll</dt><dd><a href="https://www.instagram.com/p/Dd0uA9OjHY7/">Part 01</a> and <a href="https://www.instagram.com/p/Dd3R-ezDAea/">Part 02</a></dd></div>
 </dl>
+<div class="dmore"><button class="pill ghost" type="button" aria-expanded="false">All details</button></div>
 <div class="nlinks"><a class="lk" href="https://www.instagram.com/reel/Dc5wkm1uVu-/">Watch "How it started"</a><a class="lk" href="#roll">See the camera roll</a></div>
 </article>
 
@@ -389,6 +492,7 @@ a.tile:hover>img{transform:scale(1.03)}
 <div><dt>On the day</dt><dd>Food, music, games, vibes</dd></div>
 <div><dt>Announced</dt><dd>21 July: "see you this week‼️‼️"</dd></div>
 </dl>
+<div class="dmore"><button class="pill ghost" type="button" aria-expanded="false">All details</button></div>
 <div class="nlinks"><a class="lk" href="https://www.instagram.com/p/DbDcLJyMoUk/">See the post</a><a class="lk" href="#work">Run one with your society</a></div>
 </article>
 
@@ -411,83 +515,52 @@ a.tile:hover>img{transform:scale(1.03)}
 <div><dt>Perk</dt><dd>Free shot for the first 25</dd></div>
 <div><dt>Tickets</dt><dd>"Going fast" a fortnight out</dd></div>
 </dl>
+<div class="dmore"><button class="pill ghost" type="button" aria-expanded="false">All details</button></div>
 <div class="nlinks"><a class="lk" href="https://www.instagram.com/reel/DXjVwM1uwbu/">Answer the call</a></div>
 </article>
 </div></section>
+</div>
 
-<style>
-.seg{display:inline-flex;background:#1d1d1f;border-radius:999px;padding:4px;margin:24px auto 0}
-.seg button{border:0;background:none;color:#d1d1d6;font:500 15px -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:38px}
-.seg button[aria-selected=true]{background:#f5f5f7;color:#000}
-.photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:18px}
-.photos button{display:block;width:100%;padding:8px 8px 30px;border:0;background:#f2f0ec;cursor:zoom-in;border-radius:4px;overflow:hidden;aspect-ratio:1;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.photos button:nth-child(3n+1){transform:rotate(-1.4deg)}.photos button:nth-child(3n+2){transform:rotate(1.1deg)}.photos button:nth-child(4n){transform:rotate(-.6deg)}
-.photos button:hover{transform:rotate(0) scale(1.03);z-index:2}
-.photos button::after{content:attr(data-c);position:absolute;left:12px;bottom:8px;font:400 14px/1 "Permanent Marker",cursive;color:#222}
-.photos button .stamp{position:absolute;right:16px;bottom:40px;z-index:1}
-.photos button.w{grid-column:span 2;aspect-ratio:2/1.03}
-.photos img{width:100%;height:100%;object-fit:cover;border-radius:2px}
-.photos.short button:nth-child(n+11){display:none}
-.pmore{margin-top:24px;display:flex;justify-content:center}
-@media(max-width:700px){.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photos button{padding:5px 5px 22px}.photos button::after{font-size:11px;bottom:6px;left:8px}.photos button .stamp{font-size:10px;bottom:28px;right:10px}.photos.short button:nth-child(n+9){display:none}}
-#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.96);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;padding:16px}
-#lb.on{display:flex}
-#lb img{max-height:84svh;max-width:100%;width:auto;border-radius:14px}
-#lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(60,60,62,.8);color:#fff;font-size:20px;cursor:pointer}
-#lbx{top:16px;right:16px}#lbp{left:16px;top:50%}#lbn{right:16px;top:50%}
-#lbc{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:14px;color:#d1d1d6}
-</style>
-<style>
-.wall{padding:clamp(40px,5vw,72px) 0;overflow:hidden;display:grid;gap:12px;background:#000}
-.wrow{display:flex;gap:12px;width:max-content;animation:slide 60s linear infinite}
-.wrow.r{animation-direction:reverse;animation-duration:70s}
-.wrow img{height:clamp(150px,18vw,240px);width:auto;border-radius:18px;object-fit:cover;aspect-ratio:var(--a,1.5)}
-.wall:hover .wrow{animation-play-state:paused}
-</style>
-<div class="wall" aria-hidden="true"><div class="wrow" id="w1"></div><div class="wrow r" id="w2"></div></div>
-
+<div class="pg" id="pg-photos">
 <section class="sec" id="roll"><div class="wrap">
-<div class="head"><h2>The camera roll.</h2><p>"Tag yourself. Tag your people." Every photo OTR has posted, from the floor.</p><div class="seg" role="tablist"><button role="tab" aria-selected="true" data-k="fob">FOTB, Le Cab</button><button role="tab" aria-selected="false" data-k="jazz">Jazz, Hidden Attic</button></div></div>
+<div class="head"><h2>The camera roll.</h2><p>"Tag yourself. Tag your people." Every photo OTR has posted, from the floor.</p><div class="seg" role="tablist" aria-label="Photos and reels"><button role="tab" aria-selected="true" data-k="fob">FOTB</button><button role="tab" aria-selected="false" data-k="jazz">Jazz</button><button role="tab" aria-selected="false" data-k="reels">Reels</button></div></div>
 <div class="photos short" id="ph"></div>
 <div class="pmore"><button class="pill ghost" type="button" id="pm">See all photos</button></div>
 </div>
 <div id="lb" role="dialog" aria-label="Photo viewer"><button id="lbx" aria-label="Close">&times;</button><button id="lbp" aria-label="Previous photo">‹</button><img id="lbi" alt=""><button id="lbn" aria-label="Next photo">›</button><div id="lbc"></div></div>
 </section>
 
-<style>
-.rl{position:relative;width:min(280px,64vw);aspect-ratio:9/16;border-radius:24px;overflow:hidden;text-decoration:none;background:#111}
-.rl img,.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rl video{opacity:0;transition:opacity .3s}
-.rl.play video{opacity:1}
-.rl .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 28%,transparent 55%,rgba(0,0,0,.85));z-index:1}
-.rl .top{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
-.rl .tag{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);padding:4px 10px;border-radius:999px}
-.rl .cap{font-size:15px;line-height:1.35;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rl .pl2{color:#d1d1d6;font-size:13px;margin-top:6px}
-</style>
-<section class="sec alt" id="reels"><div class="wrap">
-<div class="head"><h2>Reels.</h2><p id="rlh">Skits, teasers and nights out. Hover to preview, tap to watch with sound.</p></div>
+<section class="sec" id="reels"><div class="wrap">
+<p class="rlh" id="rlh">Skits, teasers and nights out. Hover to preview, tap to watch with sound.</p>
 <div class="rail" id="grid"></div>
 <div class="prog" aria-hidden="true"><i id="pgrid"></i></div>
 <div class="rarrows"><button type="button" data-r="grid" data-d="-1" aria-label="Previous reels">‹</button><button type="button" data-r="grid" data-d="1" aria-label="Next reels">›</button></div>
 </div></section>
 
-<style>
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.q{background:var(--tile);border-radius:28px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;justify-content:space-between}
-.q p{margin:0;font:600 clamp(22px,2.4vw,28px)/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.015em}
-.q span{color:var(--mute);font-size:15px;margin-top:18px}
-.q.ig{background:#fff;color:#000}.q.ig p{font-weight:700}.q.ig span{color:#555}
-.qv{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/9;margin-bottom:20px;display:block}
-.qv img,.qv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.qv video{opacity:0;transition:opacity .4s}.qv.play video{opacity:1}
-.qv .pl2{position:absolute;left:20px;bottom:18px;z-index:1;background:rgba(40,40,42,.7);backdrop-filter:blur(10px);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600}
-@media(max-width:860px){.qs{grid-template-columns:1fr}.q{min-height:0}.qv{aspect-ratio:16/10}}
-</style>
+<section class="state" aria-label="You had to be there"><h2>You had to<br>be there.</h2><div style="margin-top:18px"><span class="tape">DON'T DULL AT OTR</span></div><p>Next time, be there.</p><div class="cta"><a class="pill" href="#list">Get on the list</a><a class="lk" href="https://www.instagram.com/otr_ie_/">Follow @otr_ie_</a></div></section>
+</div>
+
+<div class="pg" id="pg-about">
+<section class="sec" id="about"><div class="wrap">
+<div class="head"><h2>What is OTR?</h2><p>A Cork collective throwing nights and days for the crowd it comes from. <b>Every event gets its own world.</b> The crowd is the content.</p></div>
+<div class="bento swipe">
+<div class="tile s2"><span class="k">Growth</span><h3>From the Attic to Jazz Weekend.</h3><p>Seven months from the first free-shot flier to a sports day in the park and early birds selling out before the lineup dropped.</p><ol class="mini"><li><b>May</b><span>Dark Out, Hidden Attic</span></li><li><b>Jul</b><span>Back Before Wifi, Fitzgerald's Park</span></li><li><b>Sep</b><span>FOTB, Le Cab, with UCC &amp; MTU ACS</span></li><li><b>Oct</b><span>Jazz The OTR Way, early birds sold out</span></li><li><b>Next</b><span>Dropping soon</span></li></ol></div>
+<div class="tile s2"><span class="k">Built with</span><h3>The societies.</h3><p>FOTB was made with the African Caribbean Societies of UCC and MTU, from lecture-hall skits to the night itself.</p><p style="color:var(--ink);font-weight:600;font-size:clamp(19px,2vw,24px);line-height:1.25;margin-top:18px">"MTU and UCC hosting the first and biggest event of the semester!"</p><div class="chipset" style="padding-top:18px"><a href="https://www.instagram.com/uccacsoc/">UCC ACS</a><a href="https://www.instagram.com/mtu_acs_cork/">MTU ACS</a></div></div>
+<a class="tile img s2" href="#work"><img src="img/ig/jazz-01.jpg" alt="" loading="lazy" style="object-position:center 30%"><span class="k">Wear it</span><h3>Hats on. Capsule next.</h3><p>Jazz hats with OTR ribbons. Capsule 01 streetwear on the way.</p></a>
+</div>
+</div></section>
+
+<section class="sec alt" id="story"><div class="wrap">
+<div class="head"><h2>The story so far.</h2><p>Every post on @otr_ie_, in order. From an incoming call in April, through a sports day in the park, to an affair with jazz in November.</p></div>
+<div class="rail" id="tl"></div>
+<div class="prog" aria-hidden="true"><i id="ptl"></i></div>
+<div class="rarrows"><button type="button" data-r="tl" data-d="-1" aria-label="Previous posts">‹</button><button type="button" data-r="tl" data-d="1" aria-label="Next posts">›</button></div>
+</div></section>
+
 <section class="sec" id="caught"><div class="wrap">
 <div class="head"><h2>Overheard.</h2><p>No script. No filter. Just vibes. A mic in the corridor at FOTB, and what people posted after.</p></div>
 <a class="qv" href="https://www.instagram.com/reel/DdwzR86MKYM/"><img src="img/interviews.jpg" alt="An interview in the red corridor at FOTB" loading="lazy"><video muted loop playsinline preload="none" data-src="vid/interviews.mp4" data-auto="1" aria-hidden="true"></video><span class="pl2">🔊 Sound on in the reel · 3.8K plays ›</span></a>
-<div class="qs">
+<div class="qs swipe">
 <div class="q"><p>"I found out about it through AfroSoc. And TikTok as well."</p><span>Shakira, UCC</span></div>
 <div class="q"><p>"Word of mouth. You know things spread really quick in Cork."</p><span>The Midleton girls</span></div>
 <div class="q"><p>"It's lit. The night is still young."</p><span>The Midleton girls</span></div>
@@ -496,13 +569,10 @@ a.tile:hover>img{transform:scale(1.03)}
 <div class="q ig"><p>"Spectacular event 😍❤️"</p><span>A guest, after Jazz</span></div>
 </div>
 </div></section>
+</div>
 
-<style>
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.work .tile{min-height:0}
-@media(max-width:860px){.work{grid-template-columns:1fr}.work .tile{min-height:0}}
-</style>
-<section class="sec alt" id="work"><div class="wrap">
+<div class="pg" id="pg-work">
+<section class="sec" id="work"><div class="wrap">
 <div class="head"><h2>Work with OTR.</h2><p>Societies, venues, brands and artists. All enquiries by DM to @otr_ie_.</p><div class="cta"><a class="pill" href="https://ig.me/m/otr_ie_">Send a DM</a></div></div>
 <div class="work">
 <div class="tile"><span class="k">Societies</span><h3>Bring your members.</h3><p>FOTB was built with UCC ACS and MTU ACS, from lecture-hall skits to the night itself. You bring the crowd, we bring the venue, DJs and promo.</p></div>
@@ -510,37 +580,11 @@ a.tile:hover>img{transform:scale(1.03)}
 <div class="tile"><span class="k">DJs and artists</span><h3>Send a mix.</h3><p>Afrobeats, amapiano, R&amp;B, hip-hop, old school, soul, jazz and live instruments. Capsule 01 streetwear is on the way too.</p></div>
 </div>
 </div></section>
-
-<style>
-.mbar{display:none}
-@media(max-width:700px){.mbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:20px;background:rgba(28,28,30,.85);backdrop-filter:saturate(180%) blur(20px);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.mbar.on{transform:none}
-.mbar a{min-height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;text-decoration:none}
-.mbar a:first-child{background:var(--red)}
-.mbar a:last-child{background:#3a3a3c}
-body.lock .mbar{display:none}
-.foot{padding-bottom:110px!important}}
-.foot{background:#161617;color:var(--mute);font-size:12px;line-height:1.5;padding:28px max(5vw,16px)}
-.foot .wrap{max-width:1180px}
-.foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-bottom:18px;border-bottom:1px solid #2c2c2e}
-.foot .top b{color:#f5f5f7;font-size:17px;font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 0;border-bottom:1px solid #2c2c2e}
-.cols h4{color:#e8e8ed;font-size:12px;font-weight:600;margin:0 0 8px}
-.cols a{display:block;color:var(--mute);text-decoration:none;padding:3px 0}
-.cols a:hover{color:#f5f5f7;text-decoration:underline}
-.legal{padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-@media(max-width:560px){.cols{grid-template-columns:1fr 1fr}}
-</style>
-<style>
-.state{padding:clamp(56px,8vw,120px) max(5vw,16px);text-align:center;background:#000}
-.state h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(72px,16vw,240px);line-height:.88;letter-spacing:0;background:linear-gradient(rgba(255,255,255,.42),rgba(255,140,140,.3)),url(img/otr-088.jpg) center 45%/cover;-webkit-background-clip:text;background-clip:text;color:transparent}
-.state p{color:var(--mute);font-size:clamp(19px,2vw,24px);font-weight:500;margin:18px 0 0}
-.state .cta{margin-top:24px}
-</style>
-<section class="state" aria-label="You had to be there"><h2>You had to<br>be there.</h2><div style="margin-top:18px"><span class="tape">DON'T DULL AT OTR</span></div><p>Next time, be there.</p><div class="cta"><a class="pill" href="#list">Get on the list</a><a class="lk" href="https://www.instagram.com/otr_ie_/">Follow @otr_ie_</a></div></section>
+</div>
+</main>
 
 <button class="btt" id="btt" type="button" aria-label="Back to top">↑</button>
-<div class="mbar" id="mbar"><a href="#next">Next night</a><a href="https://ig.me/m/otr_ie_">Get on the list</a></div>
+<nav class="mbar" id="mbar" aria-label="Pages"><a href="#top" data-p="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a><a href="#nights" data-p="events"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Events</a><a href="#roll" data-p="photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 5"/></svg>Photos</a><a href="#about" data-p="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>About</a><a href="#work" data-p="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Work</a></nav>
 <footer class="foot" id="contact"><div class="wrap">
 <div class="top"><b>OTR. Off The Record.</b><a class="pill" href="https://www.instagram.com/otr_ie_/">Follow @otr_ie_</a></div>
 <div class="cols">
@@ -575,8 +619,6 @@ if(when&&!isNaN(when)&&when>new Date()){
 
 const G=['Afrobeats','Amapiano','R&B','Hip-hop',"Don't dull at OTR",'Soul','Jazz','Old school','Live sax','By them, for them'];
 $('tk').innerHTML=[...G,...G].map(g=>`<span>${esc(g)}</span>`).join('');
-const W1=['t/otr-007','ig/jazz-04','t/otr-062','ig/jazz-06','t/otr-088','ig/jazz-05','t/otr-143','t/otr-129'],W2=['ig/jazz-01','t/otr-139','ig/jazz-07','t/otr-046','ig/jazz-02','t/otr-107','ig/jazz-09','t/otr-033'];
-const wr=(id,a)=>{$(id).innerHTML=[...a,...a].map(p=>`<img src="img/${p}.jpg" alt="" loading="lazy">`).join('')};wr('w1',W1);wr('w2',W2);
 const P=(k,id)=>`https://www.instagram.com/${k}/${id}/`;
 const story=[
 ["25 Apr","Incoming call: OTR, Dark Out","First 25 at the door get a free shot 😉",P('reel','DXjVwM1uwbu'),"img/c/DXjVwM1uwbu.jpg"],
@@ -612,7 +654,8 @@ const SETS={
 const ph=$('ph'),pm=$('pm');let cur=0,setK='fob';
 const render=k=>{setK=k;const S=SETS[k];ph.innerHTML=S.pics.map((p,i)=>`<button type="button" class="${p.w?'w':''}" data-i="${i}" data-c="${S.c}" aria-label="Open photo ${i+1} of ${S.pics.length}, ${S.label}"><img src="${p.t}" alt="${S.label}, photo ${i+1}" loading="lazy"><span class="stamp">${S.d}</span></button>`).join('');ph.classList.add('short');pm.textContent=`See all ${S.pics.length} photos`;pm.parentElement.classList.toggle('hide',S.pics.length<=10)};
 render('fob');
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x===b));render(b.dataset.k)}));
+const pick=k=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-selected',x.dataset.k===k));const r=k==='reels';$('reels').classList.toggle('hide',!r);ph.classList.toggle('hide',r);if(r)pm.parentElement.classList.add('hide');else render(k);$('grid').dispatchEvent(new Event('scroll'))};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.k)));
 pm.addEventListener('click',()=>{const s=ph.classList.toggle('short');pm.textContent=s?`See all ${SETS[setK].pics.length} photos`:'Show fewer';if(s)$('roll').scrollIntoView()});
 const lb=$('lb'),li=$('lbi'),lc=$('lbc');let last=null;
 const show=i=>{const S=SETS[setK];if(!lb.classList.contains('on'))last=document.activeElement;cur=(i+S.pics.length)%S.pics.length;li.src=S.pics[cur].f;li.alt=`${S.label}, photo ${cur+1}`;lc.textContent=`${S.label} · ${cur+1} of ${S.pics.length}`;lb.classList.add('on');document.body.classList.add('lock');$('lbx').focus()};
@@ -648,7 +691,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hv=$('hv'),vpp=$('vpp');
 const setV=on=>{if(on){hv.play().catch(()=>{});vpp.innerHTML='&#10073;&#10073;';vpp.setAttribute('aria-label','Pause video')}else{hv.pause();vpp.innerHTML='&#9654;';vpp.setAttribute('aria-label','Play video')}};
 if(calm)setV(false);
-vpp.addEventListener('click',()=>setV(hv.paused));
+let hvOff=calm;vpp.addEventListener('click',()=>{hvOff=!hv.paused;setV(hv.paused)});
 const start=v=>{if(calm)return;if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.closest('a').classList.add('play')).catch(()=>{})};
 const stop=v=>{v.pause();v.closest('a').classList.remove('play')};
 const vids=[...document.querySelectorAll('video[data-src]')];
@@ -657,21 +700,31 @@ const ao=new IntersectionObserver(es=>{es.forEach(e=>{e.intersectionRatio>=.5?st
 if(matchMedia('(hover: hover)').matches){hov.forEach(v=>{const a=v.closest('a');a.addEventListener('mouseenter',()=>start(v));a.addEventListener('mouseleave',()=>stop(v));a.addEventListener('focus',()=>start(v));a.addEventListener('blur',()=>stop(v))})}
 else{const vo=new IntersectionObserver(es=>{es.forEach(e=>{e.intersectionRatio>=.75?start(e.target):stop(e.target)})},{threshold:[0,.75]});hov.forEach(v=>vo.observe(v))}
 
-const mb=$('mb'),mo=$('mo');
-const setM=o=>{mo.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');mb.classList.toggle('open',o);document.body.classList.toggle('lock',o)};
-mb.addEventListener('click',()=>setM(!mo.classList.contains('on')));
-mo.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mo.classList.contains('on'))setM(false)});
 ['tl','grid'].forEach(id=>{const r=$(id),bar=$('p'+id);const up=()=>{const m=r.scrollWidth-r.clientWidth;const f=m>0?r.scrollLeft/m:1;bar.style.width=(18+f*82)+'%'};r.addEventListener('scroll',up,{passive:true});up()});
 const btt=$('btt');btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:calm?'auto':'smooth'}));
 addEventListener('scroll',()=>btt.classList.toggle('on',scrollY>innerHeight*2.5),{passive:true});
 if(!matchMedia('(hover: hover)').matches)$('rlh').textContent='Skits, teasers and nights out. Previews play as you scroll; tap to watch with sound.';
-const links=[...document.querySelectorAll('.gn a.l')];
-const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
-links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean).forEach(x=>so.observe(x));
-const mbar=$('mbar');
-new IntersectionObserver(es=>{es.forEach(e=>mbar.classList.toggle('on',!e.isIntersecting))}).observe($('top'));
-new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)mbar.classList.remove('on')})},{threshold:.3}).observe($('contact'));
+/* PAGES: which page each #link lives on. Old links such as #jazz or #roll keep working. */
+const PAGE_OF={top:'home',next:'home',list:'home',nights:'events',jazz:'events',fob:'events',sports:'events',darkout:'events',roll:'photos',reels:'photos',about:'about',story:'about',caught:'about',work:'work'};
+const TITLES={home:'OTR Off The Record',events:'Events | OTR',photos:'Photos and reels | OTR',about:'About | OTR',work:'Work with OTR'};
+const TOPS=['top','nights','roll','reels','about','work'],NIGHTS=['jazz','fob','sports','darkout'];
+const go=()=>{
+ const h=location.hash.slice(1);if(h==='contact')return;
+ const id=PAGE_OF[h]?h:'top',page=PAGE_OF[id];
+ document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg-'+page));
+ document.querySelectorAll('[data-p]').forEach(a=>{const on=a.dataset.p===page;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ if(page==='events'){const n=NIGHTS.includes(id)?id:'jazz';NIGHTS.forEach(x=>$(x).classList.toggle('on',x===n));document.querySelectorAll('.jump a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+ if(id==='reels')pick('reels');else if(id==='roll')pick('fob');
+ if(page!=='home')hv.pause();else if(!calm&&!hvOff)hv.play().catch(()=>{});
+ document.title=TITLES[page];
+ document.querySelectorAll('.rail').forEach(r=>r.dispatchEvent(new Event('scroll')));
+ if(TOPS.includes(id)||NIGHTS.includes(id))scrollTo({top:0,behavior:'instant'});else $(id).scrollIntoView({behavior:'instant'});
+};
+document.querySelectorAll('.dmore button').forEach(b=>b.addEventListener('click',()=>{const o=b.parentElement.previousElementSibling.classList.toggle('all');b.setAttribute('aria-expanded',o);b.textContent=o?'Fewer details':'All details'}));
+/* tapping the page you are already on goes back to its top */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();go()}});
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+addEventListener('hashchange',go);go();
 }
 </script>
 </body>
